@@ -1,0 +1,1 @@
+import"./chunk-EQDQRRRY.js";var n=[{path:"",loadComponent:()=>import("./chunk-CSZNHGZG.js").then(o=>o.AdminDashboardComponent)},{path:"logs",loadComponent:()=>import("./chunk-23CGVEGS.js").then(o=>o.AdminLogsComponent)},{path:"config",loadComponent:()=>import("./chunk-Z5GC3VBF.js").then(o=>o.AdminConfigComponent)}];export{n as adminRoutes};

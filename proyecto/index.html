@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.titulo">Mila · Mi portafolio profesional</title>
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Mi portafolio profesional, estudiante de Ingeniería de Software en la Universidad CENFOTEC. Ideas convertidas en código.">
+
+  <!-- aplica el tema y el idioma guardados antes de pintar la página (evita parpadeo) -->
+  <script>
+    try {
+      document.documentElement.dataset.tema = localStorage.getItem("mila-tema") || "oscuro";
+      document.documentElement.lang = localStorage.getItem("mila-idioma") || "es";
+    } catch (e) {}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/marca/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+
+  <!-- fuentes: Poppins (titulos) y Open Sans (parrafos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- iconos: tecnologías (devicon) y redes (font awesome) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==== Menú ======= -->
+  <header class="encabezado">
+    <nav class="nav contenedor" data-i18n-attr="aria-label:nav.principal" aria-label="Menú principal">
+      <a href="#inicio" class="nav-logo" data-i18n-attr="aria-label:nav.logo" aria-label="Mila, ir al inicio">
+        <svg viewBox="8 8 236 126" aria-hidden="true">
+          <g class="logo-trazo">
+            <path d="M22 120 V84 a19 19 0 0 1 38 0 V120 M60 84 a19 19 0 0 1 38 0 V120"/>
+            <path d="M120 64 V120"/>
+            <path d="M142 22 V100 a20 20 0 0 0 20 20 H194"/>
+            <path d="M222 92 a28 28 0 1 1 0 -0.01 M222 64 V120"/>
+          </g>
+          <circle class="logo-punto" cx="120" cy="38" r="9"/>
+        </svg>
+      </a>
+
+      <ul class="nav-lista" id="nav-lista">
+        <li><a href="#inicio" class="nav-enlace activo" data-i18n="nav.inicio">Inicio</a></li>
+        <li><a href="#perfil" class="nav-enlace" data-i18n="nav.perfil">Perfil</a></li>
+        <li><a href="#valores" class="nav-enlace" data-i18n="nav.valores">Valores</a></li>
+        <li><a href="#habilidades" class="nav-enlace" data-i18n="nav.habilidades">Habilidades</a></li>
+        <li><a href="#experiencia" class="nav-enlace" data-i18n="nav.experiencia">Experiencia</a></li>
+        <li><a href="#proyectos" class="nav-enlace" data-i18n="nav.proyectos">Proyectos</a></li>
+        <li><a href="#contacto" class="nav-enlace" data-i18n="nav.contacto">Contacto</a></li>
+      </ul>
+
+      <!-- botones de idioma, tema y menú en celular -->
+      <div class="nav-acciones">
+        <button class="nav-control" id="boton-idioma" type="button" aria-label="Switch to English" title="Switch to English">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i><span>EN</span>
+        </button>
+        <button class="nav-control" id="boton-tema" type="button" aria-label="Activar modo claro" title="Activar modo claro">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+        <button class="nav-boton" id="nav-boton" type="button" aria-expanded="false" aria-controls="nav-lista">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          <span class="sr-only" data-i18n="nav.menu">Menú</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ====== Portada ==== -->
+    <section class="portada" id="inicio">
+      <div class="contenedor portada-grid">
+
+        <div class="portada-texto">
+          <!-- logotipo vectorial: el punto de la "i" parpadea como un cursor -->
+          <svg class="portada-logo" viewBox="8 8 236 126" role="img" aria-labelledby="logo-titulo">
+            <title id="logo-titulo">Mila</title>
+            <g class="logo-trazo">
+              <path d="M22 120 V84 a19 19 0 0 1 38 0 V120 M60 84 a19 19 0 0 1 38 0 V120"/>
+              <path d="M120 64 V120"/>
+              <path d="M142 22 V100 a20 20 0 0 0 20 20 H194"/>
+              <path d="M222 92 a28 28 0 1 1 0 -0.01 M222 64 V120"/>
+            </g>
+            <circle class="logo-punto parpadeo" cx="120" cy="38" r="9"/>
+          </svg>
+
+          <p class="slogan" data-i18n-html="portada.slogan">Ideas convertidas en <span>código</span></p>
+
+          <h1 class="portada-titulo" data-i18n-html="portada.titulo">Hola, soy <span>Camila Barrantes</span></h1>
+
+          <p class="portada-carrera" data-i18n-html="portada.carrera">
+            Ingeniera de Software. <br>
+            Desarrollo aplicaciones web funcionales y fáciles de usar.
+          </p>
+
+          <div class="botones">
+            <a href="#proyectos" class="boton boton-cta" data-i18n="nav.proyectos">Proyectos</a>
+            <a class="boton boton-borde boton-icono" href="assets/cv/CV-Camila-Barrantes-ES.pdf" data-cv-visor data-i18n-attr="href:cv.archivo|aria-label:cv.verLabel" aria-label="Ver mi currículum">
+              <i class="fa-solid fa-eye" aria-hidden="true"></i> <span data-i18n="cv.ver">Ver CV</span>
+            </a>
+          </div>
+
+          <p class="terminal" data-i18n-attr="aria-label:terminal.label" aria-label="Mensaje de bienvenida">
+            <span class="prompt">&gt;</span> <span id="escritura">ideas convertidas en código</span><span class="cursor-texto" aria-hidden="true">_</span>
+          </p>
+        </div>
+
+        <div class="portada-foto sin-foto">
+          <div class="tarjeta-codigo" aria-hidden="true">
+            <div class="tarjeta-codigo-barra">
+              <span></span><span></span><span></span>
+              <small>camila.js</small>
+            </div>
+<pre><code><span class="c-clave">const</span> camila = {
+  carrera: <span class="c-texto">"Ing. de Software"</span>,
+  stack: [<span class="c-texto">"C#"</span>, <span class="c-texto">"Java"</span>, <span class="c-texto">"Angular"</span>],
+  aprendiendo: <span class="c-valor">true</span>
+};</code></pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==== Franja de herramientas ===== -->
+    <div class="franja" data-i18n-attr="aria-label:franja.label" aria-label="Herramientas tecnológicas">
+      <div class="franja-pista">
+        <ul class="franja-lista">
+          <li><i class="devicon-csharp-plain" aria-hidden="true"></i> C#</li>
+          <li><i class="devicon-java-plain" aria-hidden="true"></i> Java</li>
+          <li><i class="devicon-javascript-plain" aria-hidden="true"></i> JavaScript</li>
+          <li><i class="devicon-typescript-plain" aria-hidden="true"></i> TypeScript</li>
+          <li><i class="devicon-angular-plain" aria-hidden="true"></i> Angular</li>
+          <li><i class="devicon-html5-plain" aria-hidden="true"></i> HTML</li>
+          <li><i class="devicon-css3-plain" aria-hidden="true"></i> CSS</li>
+          <li><i class="devicon-git-plain" aria-hidden="true"></i> Git</li>
+          <li><i class="devicon-github-original" aria-hidden="true"></i> GitHub</li>
+          <li><i class="devicon-visualstudio-plain" aria-hidden="true"></i> Visual Studio</li>
+        </ul>
+        <!-- copia para que el movimiento sea continuo -->
+        <ul class="franja-lista" aria-hidden="true">
+          <li><i class="devicon-csharp-plain"></i> C#</li>
+          <li><i class="devicon-java-plain"></i> Java</li>
+          <li><i class="devicon-javascript-plain"></i> JavaScript</li>
+          <li><i class="devicon-typescript-plain"></i> TypeScript</li>
+          <li><i class="devicon-angular-plain"></i> Angular</li>
+          <li><i class="devicon-html5-plain"></i> HTML</li>
+          <li><i class="devicon-css3-plain"></i> CSS</li>
+          <li><i class="devicon-git-plain"></i> Git</li>
+          <li><i class="devicon-github-original"></i> GitHub</li>
+          <li><i class="devicon-visualstudio-plain"></i> Visual Studio</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==== Perfil ===== -->
+    <section class="seccion" id="perfil">
+      <div class="contenedor perfil-grid">
+
+        <div class="perfil-foto">
+          <div class="perfil-foto-marco">
+            <picture>
+              <source srcset="assets/img/camila-retrato.webp" type="image/webp">
+              <img src="assets/img/camila-retrato.jpg" width="1000" height="1415" loading="lazy"
+                   alt="Retrato de Camila Barrantes Ugalde" data-i18n-attr="alt:perfil.fotoAlt">
+            </picture>
+          </div>
+          <span class="perfil-anillo" aria-hidden="true"></span>
+        </div>
+
+        <div class="perfil-texto">
+          <p class="etiqueta" data-i18n="nav.perfil">Perfil</p>
+          <h2 class="seccion-titulo" data-i18n-html="perfil.titulo">Programadora en <span>constante aprendizaje</span></h2>
+          <p data-i18n="perfil.p1">
+            Programadora con experiencia en desarrollo y mejora de soluciones de software.
+            Me caracterizo por mi capacidad para adaptarme a nuevas herramientas, resolver
+            problemas y participar en la creación de nuevas funcionalidades.
+          </p>
+          <p data-i18n="perfil.p2">
+            Me considero una persona responsable, comprometida y con muchas ganas de seguir
+            aprendiendo. Me gusta trabajar en equipo, tener buena comunicación y preguntar
+            cuando no conozco algo.
+          </p>
+
+          <ul class="logros">
+            <li class="logro">
+              <strong>2023</strong>
+              <span data-i18n="logro.1">Inicio en Ingeniería de Software</span>
+            </li>
+            <li class="logro">
+              <strong>2024</strong>
+              <span data-i18n="logro.2">Primer trabajo como programadora</span>
+            </li>
+            <li class="logro">
+              <strong>5</strong>
+              <span data-i18n="logro.3">Proyectos en la galería</span>
+            </li>
+          </ul>
+
+          <div class="botones">
+            <a href="#contacto" class="boton boton-cta" data-i18n="nav.contacto">Contacto</a>
+            <a class="boton boton-borde boton-icono" href="assets/cv/CV-Camila-Barrantes-ES.pdf" data-cv-visor data-i18n-attr="href:cv.archivo|aria-label:cv.verLabel" aria-label="Ver mi currículum">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i> <span data-i18n="cv.ver">Ver CV</span>
+              </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==== Misión, visión y valores ===== -->
+    <section class="seccion seccion-alterna" id="valores">
+      <div class="contenedor">
+        <div class="seccion-cabecera centrada">
+          <p class="etiqueta" data-i18n="valores.etiqueta">Misión, visión y valores</p>
+          <h2 class="seccion-titulo" data-i18n="valores.titulo">Lo que me guía como profesional</h2>
+        </div>
+
+        <div class="mv-grid">
+          <article class="mv">
+            <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+            <h3 data-i18n="mision.titulo">Misión</h3>
+            <p data-i18n="mision.texto">Desarrollar aplicaciones web funcionales, seguras y fáciles de usar, aplicando buenas prácticas de programación y adaptándome a las tecnologías que requiera cada proyecto, para ayudar a la empresa a mejorar sus procesos y fortalecer su presencia digital.</p>
+          </article>
+          <article class="mv">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+            <h3 data-i18n="vision.titulo">Visión</h3>
+            <p data-i18n="vision.texto">Ser una ingeniera de software reconocida por crear soluciones digitales confiables e innovadoras, que impulsen la transformación digital de la empresa y generen valor a mediano y largo plazo.</p>
+          </article>
+        </div>
+
+        <ul class="valores-grid">
+          <li class="valor">
+            <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+            <h3 data-i18n="valor.1.t">Responsabilidad</h3>
+            <p data-i18n="valor.1.p">Cumplo con las tareas y fechas acordadas, y entrego un trabajo revisado y bien hecho.</p>
+          </li>
+          <li class="valor">
+            <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+            <h3 data-i18n="valor.2.t">Honestidad</h3>
+            <p data-i18n="valor.2.p">Comunico con claridad el avance real de mi trabajo, los errores y lo que todavía no sé.</p>
+          </li>
+          <li class="valor">
+            <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+            <h3 data-i18n="valor.3.t">Humildad</h3>
+            <p data-i18n="valor.3.p">Acepto las recomendaciones de mi equipo y pido ayuda cuando la necesito para aprender más rápido.</p>
+          </li>
+          <li class="valor">
+            <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+            <h3 data-i18n="valor.4.t">Paciencia</h3>
+            <p data-i18n="valor.4.p">Enfrento los errores y problemas del código con calma, buscando la causa antes de hacer cambios.</p>
+          </li>
+          <li class="valor">
+            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+            <h3 data-i18n="valor.5.t">Respeto</h3>
+            <p data-i18n="valor.5.p">Valoro las ideas y el tiempo de mis compañeros, y escribo código que otras personas puedan entender y mantener.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==== Habilidades ======== -->
+    <section class="seccion" id="habilidades">
+      <div class="contenedor">
+        <div class="seccion-cabecera centrada">
+          <p class="etiqueta" data-i18n="nav.habilidades">Habilidades</p>
+          <h2 class="seccion-titulo" data-i18n="hab.titulo">Tecnologías con las que trabajo</h2>
+          <p data-i18n="hab.sub">Cada una la he aplicado en proyectos de la carrera o del trabajo.</p>
+        </div>
+
+        <div class="habilidades-grid">
+          <article class="grupo">
+            <h3 data-i18n="hab.lenguajes">Lenguajes</h3>
+            <ul class="chips">
+              <li><i class="devicon-csharp-plain colored" aria-hidden="true"></i> C#</li>
+              <li><i class="devicon-java-plain colored" aria-hidden="true"></i> Java</li>
+              <li><i class="devicon-javascript-plain colored" aria-hidden="true"></i> JavaScript</li>
+              <li><i class="devicon-typescript-plain colored" aria-hidden="true"></i> TypeScript</li>
+            </ul>
+          </article>
+
+          <article class="grupo">
+            <h3 data-i18n="hab.web">Desarrollo web</h3>
+            <ul class="chips">
+              <li><i class="devicon-html5-plain colored" aria-hidden="true"></i> HTML</li>
+              <li><i class="devicon-css3-plain colored" aria-hidden="true"></i> CSS</li>
+              <li><i class="devicon-angular-plain colored" aria-hidden="true"></i> Angular</li>
+            </ul>
+          </article>
+
+          <article class="grupo">
+            <h3 data-i18n="hab.herramientas">Herramientas</h3>
+            <ul class="chips">
+              <li><i class="devicon-git-plain colored" aria-hidden="true"></i> Git</li>
+              <li><i class="devicon-github-original" aria-hidden="true"></i> GitHub</li>
+              <li><i class="devicon-visualstudio-plain colored" aria-hidden="true"></i> Visual Studio</li>
+              <li><i class="devicon-vscode-plain colored" aria-hidden="true"></i> VS Code</li>
+            </ul>
+          </article>
+
+          <article class="grupo">
+            <h3 data-i18n="hab.blandas">Habilidades blandas</h3>
+            <ul class="chips">
+              <li><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> <span data-i18n="blanda.1">Adaptabilidad</span></li>
+              <li><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> <span data-i18n="blanda.2">Resolución de problemas</span></li>
+              <li><i class="fa-solid fa-people-group" aria-hidden="true"></i> <span data-i18n="blanda.3">Trabajo en equipo</span></li>
+              <li><i class="fa-solid fa-comments" aria-hidden="true"></i> <span data-i18n="blanda.4">Comunicación</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== Experiencia ===== -->
+    <section class="seccion seccion-alterna" id="experiencia">
+      <div class="contenedor">
+        <div class="seccion-cabecera centrada">
+          <p class="etiqueta" data-i18n="nav.experiencia">Experiencia</p>
+          <h2 class="seccion-titulo" data-i18n="exp.titulo">Mi camino en la tecnología</h2>
+          <p data-i18n="exp.sub">Lo que he ido aprendiendo en el trabajo y en la universidad.</p>
+        </div>
+
+        <ol class="linea">
+          <li class="linea-item">
+            <span class="linea-fecha" data-i18n="exp.1.fecha">Nov 2024 · actualidad</span>
+            <div class="linea-tarjeta">
+              <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+              <div>
+                <h3 data-i18n="exp.1.t">Programadora</h3>
+                <p class="linea-lugar" data-i18n="exp.1.lugar">Área de desarrollo de software</p>
+                <p data-i18n="exp.1.p">Desarrollo y mejora de soluciones de software, investigación de nuevas herramientas y participación en la creación de nuevas funcionalidades.</p>
+              </div>
+            </div>
+          </li>
+          <li class="linea-item">
+            <span class="linea-fecha" data-i18n="exp.2.fecha">May 2023 · actualidad</span>
+            <div class="linea-tarjeta">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+              <div>
+                <h3 data-i18n="exp.2.t">Ingeniería de Software</h3>
+                <p class="linea-lugar">Universidad CENFOTEC</p>
+                <p data-i18n="exp.2.p">Programación, desarrollo web, bases de datos y desarrollo de aplicaciones, aplicados en proyectos universitarios.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====== Proyectos ======== -->
+    <section class="seccion" id="proyectos">
+      <div class="contenedor">
+        <div class="seccion-cabecera proyectos-cabecera">
+          <div>
+            <p class="etiqueta" data-i18n="nav.proyectos">Proyectos</p>
+            <h2 class="seccion-titulo" data-i18n="proy.titulo">Trabajos que he desarrollado</h2>
+            <p data-i18n="proy.sub">Haz clic en un proyecto para ver sus detalles: propósito, tecnologías y mi participación.</p>
+          </div>
+          <div class="carrusel-controles">
+            <button class="carrusel-flecha" id="anterior" type="button" data-i18n-attr="aria-label:proy.anterior" aria-label="Proyecto anterior">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <button class="carrusel-flecha" id="siguiente" type="button" data-i18n-attr="aria-label:proy.siguiente" aria-label="Proyecto siguiente">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- las tarjetas se crean desde proyectos.js -->
+        <div class="carrusel" id="carrusel" tabindex="0" data-i18n-attr="aria-label:proy.carrusel" aria-label="Carrusel de proyectos"></div>
+
+        <div class="carrusel-puntos" id="puntos" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ====== Contacto ===== -->
+    <section class="seccion seccion-alterna" id="contacto">
+      <div class="contenedor">
+        <div class="seccion-cabecera centrada">
+          <p class="etiqueta" data-i18n="nav.contacto">Contacto</p>
+          <h2 class="seccion-titulo" data-i18n="contacto.titulo">¿Buscas sumar a alguien a tu equipo?</h2>
+          <p data-i18n="contacto.sub">Escríbeme por el formulario o por cualquiera de estos medios. Te respondo lo antes posible.</p>
+        </div>
+
+        <ul class="contacto-grid">
+          <li>
+            <a class="contacto-item" href="mailto:mila.barrantes.dev@gmail.com">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span><strong data-i18n="contacto.correo">Correo</strong><small>mila.barrantes.dev@gmail.com</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="contacto-item" href="https://wa.me/50688636090" target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <span><strong>WhatsApp</strong><small>+506 8863 6090</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="contacto-item" href="https://www.linkedin.com/in/mila-barrantes" target="_blank" rel="noopener">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              <span><strong>LinkedIn</strong><small>in/mila-barrantes</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="contacto-item" href="https://github.com/milabarrantesdev" target="_blank" rel="noopener">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span><strong>GitHub</strong><small>milabarrantesdev</small></span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- formulario de contacto (se envía con EmailJS, ver contacto.js) -->
+        <div class="formulario-grid">
+          <div class="formulario-animacion">
+            <!-- animación web en JSON (Lottie): assets/animaciones/mensaje.json -->
+            <div class="lottie" id="animacion-mensaje" aria-hidden="true"></div>
+          </div>
+
+          <form class="formulario" id="formulario" novalidate>
+            <h3 data-i18n="form.titulo">Envíame un mensaje</h3>
+
+            <div class="campo-fila">
+              <div class="campo">
+                <label for="f-nombre" data-i18n="form.nombre">Nombre</label>
+                <input id="f-nombre" name="nombre" type="text" autocomplete="name" required
+                       data-i18n-attr="placeholder:form.phNombre" placeholder="Tu nombre" aria-describedby="e-nombre">
+                <small class="campo-error" id="e-nombre"></small>
+              </div>
+              <div class="campo">
+                <label for="f-correo" data-i18n="form.correo">Correo electrónico</label>
+                <input id="f-correo" name="correo" type="email" autocomplete="email" required
+                       data-i18n-attr="placeholder:form.phCorreo" placeholder="tu@correo.com" aria-describedby="e-correo">
+                <small class="campo-error" id="e-correo"></small>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="f-asunto" data-i18n="form.asunto">Asunto</label>
+              <input id="f-asunto" name="asunto" type="text"
+                     data-i18n-attr="placeholder:form.phAsunto" placeholder="Oportunidad laboral, entrevista...">
+            </div>
+
+            <div class="campo">
+              <label for="f-mensaje" data-i18n="form.mensaje">Mensaje</label>
+              <textarea id="f-mensaje" name="mensaje" rows="5" required
+                        data-i18n-attr="placeholder:form.phMensaje" placeholder="Cuéntame en qué te puedo ayudar" aria-describedby="e-mensaje"></textarea>
+              <small class="campo-error" id="e-mensaje"></small>
+            </div>
+
+            <!-- campo trampa contra spam: las personas no lo ven -->
+            <input class="trampa" type="text" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <button class="boton boton-cta boton-icono" type="submit" id="f-enviar">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="form.enviar">Enviar mensaje</span>
+            </button>
+            <p class="form-estado" id="form-estado" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-contenido">
+      <p>&copy; <span id="anio">2026</span> Camila Barrantes Ugalde</p>
+      <p class="pie-slogan" data-i18n="pie.slogan">Ideas convertidas en código</p>
+    </div>
+  </footer>
+
+
+  <!-- chat de WhatsApp -->
+  <div class="wa">
+    <div class="wa-panel" id="wa-panel" role="dialog" aria-labelledby="wa-titulo" hidden>
+      <div class="wa-cabecera">
+        <span class="wa-avatar" aria-hidden="true">
+          <svg viewBox="8 8 236 126">
+            <g class="logo-trazo">
+              <path d="M22 120 V84 a19 19 0 0 1 38 0 V120 M60 84 a19 19 0 0 1 38 0 V120"/>
+              <path d="M120 64 V120"/>
+              <path d="M142 22 V100 a20 20 0 0 0 20 20 H194"/>
+              <path d="M222 92 a28 28 0 1 1 0 -0.01 M222 64 V120"/>
+            </g>
+            <circle class="logo-punto" cx="120" cy="38" r="9"/>
+          </svg>
+        </span>
+        <div>
+          <strong id="wa-titulo">Camila Barrantes</strong>
+          <small data-i18n="wa.estado">Normalmente responde en unas horas</small>
+        </div>
+        <button class="wa-cerrar" id="wa-cerrar" type="button" data-i18n-attr="aria-label:wa.cerrar" aria-label="Cerrar chat">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="wa-cuerpo">
+        <p class="wa-burbuja" data-i18n="wa.saludo">¡Hola! 👋 Soy Camila. ¿En qué te puedo ayudar?</p>
+      </div>
+      <form class="wa-pie" id="wa-form">
+        <textarea id="wa-texto" rows="2" data-i18n-attr="placeholder:wa.ph|aria-label:wa.ph" placeholder="Escribe tu mensaje..." aria-label="Escribe tu mensaje..."></textarea>
+        <button type="submit" data-i18n-attr="aria-label:wa.enviar|title:wa.enviar" aria-label="Abrir en WhatsApp" title="Abrir en WhatsApp">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+        </button>
+      </form>
+    </div>
+    <button class="wa-boton" id="wa-boton" type="button" aria-expanded="false" aria-controls="wa-panel" data-i18n-attr="aria-label:wa.abrir|title:wa.abrir" aria-label="Abrir chat de WhatsApp" title="Abrir chat de WhatsApp">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- botón para volver al inicio: aparece al bajar -->
+  <a href="#inicio" class="arriba" id="arriba" data-i18n-attr="aria-label:arriba|title:arriba" aria-label="Volver al inicio de la página" title="Volver al inicio de la página">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </a>
+
+  <script src="i18n.js"></script>
+  <script src="proyectos.js"></script>
+  <script src="script.js"></script>
+  <script src="cv-visor.js"></script>
+  <!-- animación JSON (Lottie) y envío del formulario (EmailJS) -->
+  <script src="lib/lottie_light.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="contacto.js"></script>
+</body>
+</html>

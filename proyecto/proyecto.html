@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mila · Proyecto</title>
+
+  <!-- aplica el tema y el idioma guardados antes de pintar la página -->
+  <script>
+    try {
+      document.documentElement.dataset.tema = localStorage.getItem("mila-tema") || "oscuro";
+      document.documentElement.lang = localStorage.getItem("mila-idioma") || "es";
+    } catch (e) {}
+  </script>
+
+  <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/marca/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-detalle">
+
+  <!-- ==== Menú ======= -->
+  <header class="encabezado">
+    <nav class="nav contenedor" data-i18n-attr="aria-label:nav.principal" aria-label="Menú principal">
+      <a href="index.html" class="nav-logo" aria-label="Mila">
+        <svg viewBox="8 8 236 126" aria-hidden="true">
+          <g class="logo-trazo">
+            <path d="M22 120 V84 a19 19 0 0 1 38 0 V120 M60 84 a19 19 0 0 1 38 0 V120"/>
+            <path d="M120 64 V120"/>
+            <path d="M142 22 V100 a20 20 0 0 0 20 20 H194"/>
+            <path d="M222 92 a28 28 0 1 1 0 -0.01 M222 64 V120"/>
+          </g>
+          <circle class="logo-punto" cx="120" cy="38" r="9"/>
+        </svg>
+      </a>
+
+      <a href="index.html#proyectos" class="volver">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span data-i18n="det.volver">Volver al portafolio</span>
+      </a>
+
+      <div class="nav-acciones">
+        <button class="nav-control" id="boton-idioma" type="button" aria-label="Switch to English" title="Switch to English">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i><span>EN</span>
+        </button>
+        <button class="nav-control" id="boton-tema" type="button" aria-label="Activar modo claro" title="Activar modo claro">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- el contenido se arma desde proyectos.js según el ?id= del enlace -->
+  <main class="detalle contenedor" id="detalle"></main>
+
+  <footer class="pie">
+    <div class="contenedor pie-contenido">
+      <p>&copy; <span id="anio">2026</span> Camila Barrantes Ugalde</p>
+      <p class="pie-slogan" data-i18n="pie.slogan">Ideas convertidas en código</p>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="proyectos.js"></script>
+  <script src="proyecto.js"></script>
+</body>
+</html>

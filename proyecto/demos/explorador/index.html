@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorador de API · Mila</title>
+  <script>
+    try {
+      document.documentElement.dataset.tema = localStorage.getItem("mila-tema") || "oscuro";
+      document.documentElement.lang = localStorage.getItem("mila-idioma") || "es";
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="../../assets/marca/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="explorador.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="titulo">
+      <span class="icono"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
+      <div>
+        <h1 id="titulo">API</h1>
+        <p id="subtitulo"></p>
+      </div>
+    </div>
+    <nav class="pestanas" role="tablist">
+      <button role="tab" class="pestana activa" data-vista="api" aria-selected="true"><i class="fa-solid fa-plug"></i> <span data-t="api">API</span></button>
+      <button role="tab" class="pestana" data-vista="datos" aria-selected="false"><i class="fa-solid fa-database"></i> <span data-t="datos">Modelo de datos</span></button>
+      <button role="tab" class="pestana" data-vista="arquitectura" aria-selected="false"><i class="fa-solid fa-layer-group"></i> <span data-t="arquitectura">Arquitectura</span></button>
+    </nav>
+  </header>
+
+  <!-- ===== API ===== -->
+  <section class="vista activa" id="vista-api">
+    <div class="sesion" id="sesion"></div>
+    <div class="api-grid">
+      <aside class="lista">
+        <label class="buscar">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="buscar" type="search" data-t-ph="buscar" placeholder="Buscar endpoint…">
+        </label>
+        <div id="grupos"></div>
+      </aside>
+      <main class="consola" id="consola"></main>
+    </div>
+  </section>
+
+  <!-- ===== Modelo de datos ===== -->
+  <section class="vista" id="vista-datos">
+    <div class="datos-barra">
+      <p id="datos-resumen"></p>
+      <label class="buscar">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="buscar-entidad" type="search" data-t-ph="buscarEntidad" placeholder="Buscar entidad o campo…">
+      </label>
+    </div>
+    <div class="entidades" id="entidades"></div>
+  </section>
+
+  <!-- ===== Arquitectura ===== -->
+  <section class="vista" id="vista-arquitectura">
+    <div id="arquitectura"></div>
+  </section>
+
+  <script src="../comun/simulador.js"></script>
+  <script src="../comun/api-crud.js"></script>
+  <script src="../comun/api-focuskids.js"></script>
+  <script src="datos-crud.js"></script>
+  <script src="datos-focuskids.js"></script>
+  <script src="explorador.js"></script>
+</body>
+</html>
