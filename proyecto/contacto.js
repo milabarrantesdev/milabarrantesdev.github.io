@@ -2,12 +2,12 @@
 
 // =====================================================
 // 1. Formulario de contacto con EmailJS
-//    Cuando tenga la cuenta de EmailJS, pegar aquí los 3 datos:
+//    Datos de la cuenta de EmailJS (son públicos, están hechos para ir en la página):
 // =====================================================
 const EMAILJS = {
-  publicKey: "TU_PUBLIC_KEY",     // Account → General → Public Key
-  serviceId: "TU_SERVICE_ID",     // Email Services → Service ID
-  templateId: "TU_TEMPLATE_ID"    // Email Templates → Template ID
+  publicKey: "k4VADqDGqSdy8mmJs",     // Account → General → Public Key
+  serviceId: "service_hse5pbp",     // Email Services → Service ID
+  templateId: "template_e5qe4j6"    // Email Templates → Template ID
 };
 
 const emailjsListo =

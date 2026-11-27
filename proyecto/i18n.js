@@ -38,11 +38,11 @@ const textos = {
     "franja.label": "Herramientas tecnológicas",
 
     // perfil
-    "perfil.titulo": "Programadora en <span>constante aprendizaje</span>",
-    "perfil.p1": "Programadora con experiencia en desarrollo y mejora de soluciones de software. Me caracterizo por mi capacidad para adaptarme a nuevas herramientas, resolver problemas y participar en la creación de nuevas funcionalidades.",
+    "perfil.titulo": "Desarrolladora en <span>constante aprendizaje</span>",
+    "perfil.p1": "Desarrolladora de software junior con experiencia en desarrollo, pruebas de software y validación de seguridad de aplicaciones. Me caracterizo por mi capacidad para adaptarme a nuevas herramientas, resolver problemas y participar en la creación de nuevas funcionalidades.",
     "perfil.p2": "Me considero una persona responsable, comprometida y con muchas ganas de seguir aprendiendo. Me gusta trabajar en equipo, tener buena comunicación y preguntar cuando no conozco algo.",
     "logro.1": "Inicio en Ingeniería de Software",
-    "logro.2": "Primer trabajo como programadora",
+    "logro.2": "Primer trabajo en desarrollo de software",
     "logro.3": "Proyectos en la galería",
 
     // misión, visión y valores
@@ -79,12 +79,12 @@ const textos = {
     "exp.titulo": "Mi camino en la tecnología",
     "exp.sub": "Lo que he ido aprendiendo en el trabajo y en la universidad.",
     "exp.1.fecha": "Nov 2024 · actualidad",
-    "exp.1.t": "Programadora",
-    "exp.1.lugar": "Área de desarrollo de software",
-    "exp.1.p": "Desarrollo y mejora de soluciones de software, investigación de nuevas herramientas y participación en la creación de nuevas funcionalidades.",
+    "exp.1.t": "Ingeniera de Desarrollo de Software",
+    "exp.1.lugar": "Infinite Computer Solutions",
+    "exp.1.p": "Apoyo en el desarrollo y las pruebas de software de proyectos de parsers, análisis de seguridad de aplicaciones con Fortify y control de versiones con Git, dentro de flujos de trabajo con Jenkins y Sonatype.",
     "exp.2.fecha": "May 2023 · actualidad",
     "exp.2.t": "Ingeniería de Software",
-    "exp.2.p": "Programación, desarrollo web, bases de datos y desarrollo de aplicaciones, aplicados en proyectos universitarios.",
+    "exp.2.p": "Cursos de pruebas de software, SQL, fundamentos de programación y de bases de datos, aplicados en proyectos universitarios de desarrollo web y aplicaciones.",
 
     // proyectos
     "proy.titulo": "Trabajos que he desarrollado",
@@ -212,10 +212,10 @@ const textos = {
     "franja.label": "Tech tools",
 
     "perfil.titulo": "A developer who is <span>always learning</span>",
-    "perfil.p1": "Developer with experience building and improving software solutions. I adapt quickly to new tools, enjoy solving problems and take part in creating new features.",
+    "perfil.p1": "Junior software developer with experience in software development, software testing and application security validation. I adapt quickly to new tools, enjoy solving problems and take part in creating new features.",
     "perfil.p2": "I'm responsible, committed and eager to keep learning. I enjoy teamwork, clear communication and asking questions when there's something I don't know.",
     "logro.1": "Started Software Engineering",
-    "logro.2": "First job as a developer",
+    "logro.2": "First job in software development",
     "logro.3": "Projects in the gallery",
 
     "valores.etiqueta": "Mission, vision and values",
@@ -249,12 +249,12 @@ const textos = {
     "exp.titulo": "My path in tech",
     "exp.sub": "What I've been learning at work and at university.",
     "exp.1.fecha": "Nov 2024 · present",
-    "exp.1.t": "Developer",
-    "exp.1.lugar": "Software development area",
-    "exp.1.p": "Building and improving software solutions, researching new tools and helping create new features.",
+    "exp.1.t": "Software Development Engineer",
+    "exp.1.lugar": "Infinite Computer Solutions",
+    "exp.1.p": "Supporting software development and testing on parser projects, running application security analysis with Fortify and using Git for version control, within workflows that use Jenkins and Sonatype.",
     "exp.2.fecha": "May 2023 · present",
     "exp.2.t": "Software Engineering",
-    "exp.2.p": "Programming, web development, databases and application development, applied in university projects.",
+    "exp.2.p": "Courses in software testing, SQL, programming and database fundamentals, applied in university web and application projects.",
 
     "proy.titulo": "Work I have built",
     "proy.sub": "Click a project to see its details: purpose, technologies and my role.",
