@@ -101,6 +101,7 @@ const textos = {
     "contacto.titulo": "¿Buscas sumar a alguien a tu equipo?",
     "contacto.sub": "Escríbeme por el formulario o por cualquiera de estos medios. Te respondo lo antes posible.",
     "contacto.correo": "Correo",
+    "contacto.copiado": "Correo copiado",
 
 
     // CV, formulario y chat de WhatsApp
@@ -269,6 +270,7 @@ const textos = {
     "contacto.titulo": "Looking to add someone to your team?",
     "contacto.sub": "Write to me through the form or any of these channels. I'll get back to you as soon as I can.",
     "contacto.correo": "Email",
+    "contacto.copiado": "Email copied",
 
 
     "cv.descargar": "Download CV",

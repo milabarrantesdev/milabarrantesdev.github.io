@@ -167,3 +167,18 @@ if (typeof lottie !== "undefined" && contenedorLottie) {
     }, { threshold: 0.2 }).observe(contenedorLottie);
   }
 }
+
+
+/* Tarjeta de correo: abre Gmail en otra pestaña y copia la dirección */
+document.querySelectorAll("[data-correo]").forEach((enlace) => {
+  enlace.addEventListener("click", () => {
+    const correo = enlace.dataset.correo;
+    if (navigator.clipboard) navigator.clipboard.writeText(correo).catch(() => {});
+    const pequeno = enlace.querySelector("small");
+    if (!pequeno || enlace.dataset.copiando) return;
+    enlace.dataset.copiando = "1";
+    const texto = (typeof Mila !== "undefined" && Mila.t) ? Mila.t("contacto.copiado") : "Correo copiado";
+    pequeno.textContent = "✓ " + texto;
+    setTimeout(() => { pequeno.textContent = correo; delete enlace.dataset.copiando; }, 2000);
+  });
+});
